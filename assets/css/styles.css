@@ -234,6 +234,7 @@ a:hover { text-decoration: none; }
     padding: 8px; background: #fff; border: 1px solid var(--line);
     border-radius: var(--radius); box-shadow: var(--shadow); z-index: 20;
   }
+  .nav-drop:last-child > .nav-drop-panel { left: auto; right: 0; }
   .nav-drop:hover > .nav-drop-panel, .nav-drop:focus-within > .nav-drop-panel,
   .nav-drop.is-open > .nav-drop-panel { display: block; }
   .nav-drop-panel a { border: 0; min-height: 40px; padding: 4px 8px; border-radius: 6px; font-size: .9rem; }
@@ -532,7 +533,17 @@ body[data-layout="atlas"] .photo-row { grid-template-columns: 1fr; padding-top: 
 .meet-hero { display: grid; gap: 24px; align-items: center; }
 @media (min-width: 800px) { .meet-hero { grid-template-columns: 280px 1fr; } }
 .meet-photo { margin: 0; }
-.meet-photo img { width: 100%; height: auto; max-height: none; aspect-ratio: auto; object-fit: contain; border-radius: var(--radius); display: block; }
+.meet-photo img { width: 100%; height: auto; max-height: none; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 18%; border-radius: var(--radius); display: block; }
+.meet-portraits { display: grid; gap: 16px; margin: 0 0 1.6em; }
+@media (min-width: 700px) { .meet-portraits { grid-template-columns: 1fr 1fr; } }
+.meet-portraits figure { margin: 0; }
+.meet-portraits img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); display: block; }
+.meet-portraits .portrait-event img { aspect-ratio: 5 / 6; object-position: center 28%; }
+.meet-portraits .portrait-bw img { object-position: 54% 12%; }
+.meet-portraits figcaption { margin: 8px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.35; }
+.meet-photo figcaption { margin: 8px 0 0; color: var(--on-night-muted); font-size: .9rem; line-height: 1.35; }
+body[data-layout="blocks"] .meet-photo figcaption,
+body[data-layout="ledger"] .meet-photo figcaption { color: var(--muted); }
 .video-slot { aspect-ratio: 16 / 9; background: #e6ebf1; border-radius: var(--radius); margin: 0 0 1.4em; }
 .photo-swap { display: grid; place-items: center; min-height: 180px; background: #e6ebf1; color: var(--muted); font-weight: 700; text-align: center; padding: 16px; border-radius: var(--radius); }
 .fun-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; margin: 0 0 1.4em; align-items: start; }
