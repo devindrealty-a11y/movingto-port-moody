@@ -161,4 +161,19 @@
         });
     });
   });
+
+  document.querySelectorAll("[data-youtube-play]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = btn.getAttribute("data-youtube-play");
+      var frame = btn.closest(".city-video-frame");
+      if (!id || !frame) return;
+      var iframe = document.createElement("iframe");
+      iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0";
+      iframe.title = btn.getAttribute("data-youtube-title") || "Video";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      frame.replaceChildren(iframe);
+    });
+  });
 })();
